@@ -1,0 +1,139 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Input Konteyner</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f6fa;
+            font-family: sans-serif;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 30px;
+            background-color: rgb(224, 255, 233);
+            border: 2px solid #55e17f;
+            border-radius: 30px;
+            box-shadow: 0 10px 7px 12px rgba(3, 51, 9, 0.1);
+            min-width: 300px;
+        }
+
+        .btn-style {
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 15px;
+            border: none;
+            background-color: #55e18b;
+            color: white;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-style:hover {
+            background-color: #44c57a;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .input-style {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #55e17f;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .send-btn {
+            padding: 10px 15px;
+            background-color: #2d3436;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="btnContainer">
+        <div id="wrapper1">
+            <button class="btn-style" onclick="showInput(1)">Button 1</button>
+        </div>
+        <div id="wrapper2">
+            <button class="btn-style" onclick="showInput(2)">Button 2</button>
+        </div>
+        <div id="wrapper3">
+            <button class="btn-style" onclick="showInput(3)">Button 3</button>
+        </div>
+    </div>
+
+    <script>
+        let lastActiveId = null;
+
+        function showInput(id) {
+            // Agar boshqa input ochiq bo'lsa va u hali o'chirib yuborilmagan bo'lsa, uni tugma holiga qaytaramiz
+            if (lastActiveId !== null && lastActiveId !== id) {
+                const prevWrapper = document.getElementById(`wrapper${lastActiveId}`);
+                // Faqat agar ichida input bo'lsagina tugmaga qaytaramiz
+                if (prevWrapper && prevWrapper.querySelector('.input-group')) {
+                    resetToButton(lastActiveId);
+                }
+            }
+
+            const wrapper = document.getElementById(`wrapper${id}`);
+            wrapper.innerHTML = `
+                <div class="input-group">
+                    <input type="text" id="input${id}" class="input-style" placeholder="Jazıń...">
+                    <button class="send-btn" onclick="sendMessage(${id})">Jiberiw</button>
+                </div>
+            `;
+            
+            lastActiveId = id;
+            document.getElementById(`input${id}`).focus();
+        }
+
+        function sendMessage(id) {
+            const inputVal = document.getElementById(`input${id}`).value;
+            
+            if(inputVal.trim() !== "") {
+                console.log(`Jiberilgen maǵlıwmat (${id}):`, inputVal);
+                
+                // ASOSIY O'ZGARISH: Input yuborilgach, wrapper ichini bo'shatamiz (o'chib ketadi)
+                const wrapper = document.getElementById(`wrapper${id}`);
+                wrapper.innerHTML = ""; 
+                
+                // Agar o'chib ketgan bo'lsa, uni endi "oxirgi faol" deb hisoblamaymiz
+                lastActiveId = null;
+            } else {
+                alert("Bos tekst jiberiwge bolmaydı!");
+            }
+        }
+
+        function resetToButton(id) {
+            const wrapper = document.getElementById(`wrapper${id}`);
+            if (wrapper) {
+                wrapper.innerHTML = `<button class="btn-style" onclick="showInput(${id})">Button ${id}</button>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
